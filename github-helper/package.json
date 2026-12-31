@@ -1,0 +1,14 @@
+{
+  "name": "github-helper",
+  "version": "1.0.0",
+  "description": "Electron-додаток для перегляду та завантаження GitHub-репозиторіїв",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  },
+  "license": "MIT"
+}

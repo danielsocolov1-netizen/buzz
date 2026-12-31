@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' https:; connect-src 'self'">
+    <title>GitHub Helper</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="brand-mark">GH</div>
+                <div>
+                    <h1>GitHub Helper</h1>
+                    <p>Desktop для Linux</p>
+                </div>
+            </div>
+            <div id="auth-status" class="auth-badge">Перевірка доступу…</div>
+            <form id="search-form" class="search-form">
+                <label for="search-input">Репозиторій</label>
+                <div class="search-row">
+                    <input id="search-input" type="text" placeholder="owner/repo або запит" autocomplete="off">
+                    <button class="primary" type="submit">Знайти</button>
+                </div>
+            </form>
+            <div class="section-label">Репозиторії</div>
+            <div id="repo-list" class="repo-list">
+                <p class="empty">Введіть owner/repo або пошуковий запит.</p>
+            </div>
+        </aside>
+        <main class="content">
+            <div id="status-message" class="status hidden" role="status"></div>
+            <section id="welcome" class="welcome card">
+                <div class="welcome-icon">GH</div>
+                <h2>GitHub без зайвої плутанини</h2>
+                <p>Знайди репозиторій, переглянь відкриті pull requests і issues, а потім завантаж усе одним ZIP-файлом.</p>
+                <ul>
+                    <li>Пошук за назвою або точний формат owner/repo</li>
+                    <li>Автоматичний список твоїх репозиторіїв через gh CLI</li>
+                    <li>Приватні репозиторії доступні, якщо gh авторизовано</li>
+                </ul>
+            </section>
+            <section id="repo-details" class="repo-details hidden">
+                <div class="repo-header card">
+                    <div class="repo-heading">
+                        <div id="repo-owner" class="eyebrow"></div>
+                        <h2 id="repo-name"></h2>
+                        <p id="repo-description"></p>
+                        <div id="repo-meta" class="meta"></div>
+                    </div>
+                    <div class="actions">
+                        <button id="download-button" class="primary" type="button">Завантажити ZIP</button>
+                        <button id="open-repo" class="secondary" type="button">На GitHub</button>
+                    </div>
+                </div>
+                <div class="tabs" role="tablist">
+                    <button class="tab active" data-tab="pulls" type="button">Pull requests</button>
+                    <button class="tab" data-tab="issues" type="button">Issues</button>
+                    <button class="tab" data-tab="releases" type="button">Releases</button>
+                </div>
+                <section id="panel-pulls" class="tab-panel card">
+                    <div id="pulls-list" class="item-list"></div>
+                </section>
+                <section id="panel-issues" class="tab-panel card hidden">
+                    <div id="issues-list" class="item-list"></div>
+                </section>
+                <section id="panel-releases" class="tab-panel card hidden">
+                    <div id="releases-list" class="item-list"></div>
+                </section>
+            </section>
+        </main>
+    </div>
+    <script src="renderer.js"></script>
+</body>
+</html>
