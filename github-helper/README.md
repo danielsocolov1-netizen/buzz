@@ -10,12 +10,24 @@ Electron-додаток для Linux Mint із українським інтер
 
 Публічні репозиторії працюють без авторизації.
 
-## Запуск
+## Завантаження
+
+Завантаж ZIP гілки з PR #2 або клонуй репозиторій, розпакуй архів і перейди в папку `github-helper`.
+
+## Простий запуск
 
 ```bash
-cd github-helper
+chmod +x run.sh install.sh
+./install.sh
+```
+
+`install.sh` встановить залежності та додасть GitHub Helper у меню застосунків Linux Mint.
+
+## Запуск із термінала
+
+```bash
 npm install
-npm start
+./run.sh
 ```
 
 ## Тести
